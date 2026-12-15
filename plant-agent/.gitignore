@@ -1,0 +1,30 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+.env
+
+# IDE
+.vscode/
+.idea/
+
+# 本地上传的图片（不纳入版本管理）
+static/uploads/
+
+# SQLite checkpoint 的临时文件（-shm / -wal 也要忽略）
+checkpoints.db
+checkpoints.db-shm
+checkpoints.db-wal
+
+# 前端依赖
+node_modules/
+
+# 日志 / 临时产物
+*.log
+.DS_Store

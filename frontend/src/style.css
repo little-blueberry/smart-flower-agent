@@ -1,0 +1,122 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #app {
+    min-height: 100%;
+  }
+
+  body {
+    @apply bg-slate-50 text-slate-700 antialiased;
+    font-family: 'PingFang SC', 'Microsoft YaHei', system-ui, -apple-system, sans-serif;
+  }
+
+  button,
+  a,
+  input,
+  textarea {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible {
+    @apply outline-none ring-2 ring-brand-300 ring-offset-2;
+  }
+}
+
+@layer utilities {
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: #bfe3fe transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    @apply rounded-full bg-brand-200;
+  }
+
+  .glass {
+    @apply border border-white/70 bg-white/80 backdrop-blur-xl;
+  }
+}
+
+/* ==================== Markdown 专属样式 ==================== */
+
+/* 段落间距调整与分割线 */
+.custom-markdown p {
+  margin-top: 0.4em;
+  margin-bottom: 0.8em;
+  line-height: 1.6;
+  /* 👇 虚线分割线 */
+  border-bottom: 1px dashed #cbd5e1; /* 使用 Tailwind 的 slate-300 颜色 */
+  padding-bottom: 0.6em;
+}
+
+/* 最后一个段落去掉分割线和底部边距 */
+.custom-markdown p:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+}
+
+/* 解决表格撑破容器，允许内部滚动 */
+.custom-markdown table {
+  display: block;
+  width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+  margin-bottom: 1em;
+  margin-top: 1em;
+}
+
+.custom-markdown th, 
+.custom-markdown td {
+  border: 1px solid #e2e8f0; /* slate-200 */
+  padding: 8px 12px;
+  white-space: nowrap; /* 防止表格内容换行导致很难看 */
+}
+
+/* 表格头部背景色 */
+.custom-markdown th {
+  background-color: #f8fafc; /* slate-50 */
+  font-weight: 600;
+}
+
+/* 标题间距调整 */
+.custom-markdown h1,
+.custom-markdown h2,
+.custom-markdown h3,
+.custom-markdown h4 {
+  margin-top: 1em;
+  margin-bottom: 0.5em;
+  font-weight: 600;
+}
+
+/* 列表间距调整 */
+.custom-markdown ul,
+.custom-markdown ol {
+  margin-top: 0.5em;
+  margin-bottom: 0.5em;
+  padding-left: 1.5em;
+}
+
+.custom-markdown ul {
+  list-style-type: disc;
+}
+
+.custom-markdown ol {
+  list-style-type: decimal;
+}
+
+/* 加粗文字颜色稍微加深一点 */
+.custom-markdown strong {
+  color: #0f172a; /* slate-900 */
+}
